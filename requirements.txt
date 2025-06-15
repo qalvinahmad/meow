@@ -1,0 +1,16 @@
+# Python version requirement: Python 3.10.x
+# Installing Python 3.10:
+#   1. brew install python@3.10
+#   2. brew link python@3.10
+#   3. Add to ~/.zshrc: export PATH="/opt/homebrew/opt/python@3.10/bin:$PATH"
+
+tensorflow==2.15.0
+librosa==0.10.1
+numba==0.61.0
+scikit-learn==1.6.1
+joblib==1.4.2
+numpy==1.26.4
+soundfile==0.12.1
+audioread==3.0.1
+llvmlite>=0.44.0,<0.45.0
+pooch>=1.0
