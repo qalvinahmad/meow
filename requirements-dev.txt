@@ -1,0 +1,7 @@
+-r requirements.txt
+# Training reports
+matplotlib==3.11.2
+seaborn==0.13.2
+# Tests
+pytest==9.2.0
+httpx==0.29.0

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngeong: dikte suara untuk kucing</title>
+<meta name="description" content="Kucing mengeong, Anda membaca pesannya. Demo klasifikasi suara kucing yang berjalan sepenuhnya di browser.">
+<meta property="og:title" content="Ngeong: dikte suara untuk kucing">
+<meta property="og:description" content="Kucing mengeong, Anda membaca pesannya. Model berjalan sepenuhnya di browser.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c7d0f8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/Involve-VF.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#demo" data-t="skip">Langsung ke demo</a>
+
+<header class="top">
+  <a class="wordmark" href="#top" data-h="wordmark">ngeong</a>
+  <nav aria-label="Menu">
+    <a href="#cara" data-t="navHow">Cara kerja</a>
+    <a href="#akurasi" data-t="navAccuracy">Akurasi</a>
+    <a href="https://github.com/qalvinahmad/meow">GitHub</a>
+    <button type="button" id="lang" lang="en" aria-label="Switch to English">English</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="demo" aria-labelledby="judul">
+    <div class="pitch">
+      <h1 id="judul" data-h="title">Dikte suara, tapi untuk kucing</h1>
+      <p class="lead" data-t="lead">Dekatkan ponsel ke kucing Anda. Ngeongnya dibaca sebagai salah satu dari tiga situasi, lalu ditulis jadi pesan yang bisa Anda balas.</p>
+      <div class="actions">
+        <button type="button" class="hold" id="hold"><span data-t="hold">Tahan untuk merekam</span></button>
+        <label class="upload"><input type="file" id="file" accept="audio/*"><span data-t="upload">Pilih file audio</span></label>
+      </div>
+      <p class="note" id="status" role="status" data-t="privacy">Suara diproses di browser ini dan tidak dikirim ke mana pun.</p>
+    </div>
+    <div id="flow"></div>
+    <p class="word" id="word" aria-hidden="true"></p>
+    <div class="cat" id="cat" aria-hidden="true">
+      <svg class="tail" viewBox="0 0 150 230"><path d="M140 190C60 200 20 150 40 95 52 60 92 62 88 28" fill="none" stroke="#f5943a" stroke-width="34" stroke-linecap="round"/><path d="M62 72l-20-12M43 118l-24 1M62 160l-17 18" stroke="#a9480f" stroke-width="11" stroke-linecap="round"/></svg>
+      <div class="torso"><canvas id="stripes"></canvas><i class="leg a"></i><i class="leg b"></i><i class="leg c"></i><i class="leg d"></i></div>
+      <svg class="head" viewBox="0 0 220 210">
+        <path d="M28 20c4-12 14-12 22-4l34 32h52l34-32c8-8 18-8 22 4 10 30 14 62 14 92 0 54-40 84-96 84S14 166 14 112c0-30 4-62 14-92z" fill="#f5943a"/>
+        <path d="M42 36l26 24-28 16zM178 36l-26 24 28 16z" fill="#f7a1b5"/>
+        <path d="M110 52v30M88 54l5 22M132 54l-5 22" stroke="#a9480f" stroke-width="11" stroke-linecap="round"/>
+        <ellipse cx="110" cy="152" rx="48" ry="34" fill="#ffe9cf"/>
+        <g id="eyes" fill="#1e1a45"><ellipse cx="66" cy="112" rx="12" ry="15"/><ellipse cx="154" cy="112" rx="12" ry="15"/></g>
+        <circle cx="70" cy="106" r="4" fill="#fff"/><circle cx="158" cy="106" r="4" fill="#fff"/>
+        <path d="M100 130h20l-10 10z" fill="#e0607f" stroke="#e0607f" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M110 142c0 12-20 14-24 4M110 142c0 12 20 14 24 4" fill="none" stroke="#1e1a45" stroke-width="5" stroke-linecap="round"/>
+        <ellipse id="mouth" cx="110" cy="156" rx="13" ry="0" fill="#7c1f3a"/>
+        <path d="M40 138l-34-8M40 150l-32 6M180 138l34-8M180 150l32 6" stroke="#1e1a45" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="clips" aria-labelledby="klip">
+    <div class="pick">
+      <h2 id="klip" data-h="clipsTitle">Tidak ada kucing di dekat Anda? Putar salah satu.</h2>
+      <div class="clip-list" id="clips"></div>
+      <p class="small" data-t="clipsNote">Enam rekaman asli yang diambil acak dan tidak pernah dipakai melatih model. Tebakannya kadang meleset, dan itu tetap ditampilkan.</p>
+    </div>
+    <div class="chat">
+      <div class="chat-head">
+        <strong data-t="chatName">Kucing Anda</strong>
+        <div class="tone" role="group" aria-label="Nada pesan" data-t-label="tone">
+          <button type="button" data-tone="sweet" aria-pressed="true" data-t="toneSweet">Manis</button>
+          <button type="button" data-tone="boss" aria-pressed="false" data-t="toneBoss">Juragan</button>
+        </div>
+      </div>
+      <div class="thread" aria-live="polite">
+        <p class="bubble raw" id="raw"></p>
+        <p class="bubble clean" id="clean"></p>
+      </div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+  </section>
+
+  <section class="how" id="cara" aria-labelledby="cara-judul">
+    <h2 id="cara-judul" data-h="howTitle">Yang terjadi pada ngeong barusan</h2>
+    <ol>
+      <li>
+        <div class="explain"><h3 data-t="s1">Suara jadi gambar</h3><p data-t="s1p">Rekaman diubah ke 8 kHz lalu dipotong tiap 16 milidetik. Makin ke atas, makin tinggi nadanya. Bagian yang sunyi diabaikan.</p></div>
+        <canvas id="spectrogram" role="img" aria-label="Spektrogram rekaman terakhir" data-t-label="spectrogramLabel"></canvas>
+      </li>
+      <li>
+        <div class="explain"><h3 data-t="s2">Gambar jadi 80 angka</h3><p data-t="s2p">Warna suara, kecerahan, nada dominan, dan durasi. Batang ke atas berarti lebih tinggi dari rata-rata kucing di dataset, ke bawah berarti lebih rendah.</p></div>
+        <canvas id="features" role="img" aria-label="Delapan puluh fitur suara rekaman terakhir" data-t-label="featuresLabel"></canvas>
+      </li>
+      <li>
+        <div class="explain"><h3 data-t="s3">Angka jadi tebakan</h3><p data-t="s3p">Model SVM membandingkannya dengan ratusan ngeong lain. Model hanya memilih situasinya. Kalimat di chat adalah tulisan kami.</p></div>
+        <div class="scores" id="scores"></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="accuracy" id="akurasi" aria-labelledby="akurasi-judul">
+    <h2 id="akurasi-judul" data-h="accTitle">Akurasi 97% itu ternyata keliru</h2>
+    <p class="lead" data-t="accLead">Versi pertama proyek ini melaporkan 97,6%. Tiap rekaman digandakan 16 kali dulu, baru dibagi ke data latih dan uji, jadi model diuji dengan salinan suara yang sudah dihafalnya. Demo ini memakai model baru yang lebih kecil dan diuji dengan pembagian yang benar. Hasilnya begini.</p>
+    <div class="race" id="race"></div>
+    <p data-t="accNote">Garis putus-putus adalah skor kalau kita selalu menjawab "sendirian", yaitu 50%. Untuk kucing yang benar-benar baru, model ini belum mengalahkan garis itu. Dengan 21 kucing di dataset, model lebih pandai mengenali suara kucing tertentu daripada maksudnya.</p>
+  </section>
+
+  <section class="about" aria-labelledby="tentang">
+    <h2 id="tentang" data-h="aboutTitle">Jangan pakai ini untuk menilai kesehatan kucing</h2>
+    <p data-t="aboutP">Model hanya mengenal tiga situasi: disisir, menunggu makan, dan sendirian di tempat asing. Suara lain, termasuk suara Anda, tetap dipaksa masuk ke salah satunya. Kalau kucing Anda tampak sakit, hubungi dokter hewan.</p>
+    <p><span data-t="dataset">Rekaman berasal dari dataset</span> <a href="https://doi.org/10.5281/zenodo.4007940">CatMeows</a> (Ludovico, Ntalampiras, Presti, Cannas, Battini, Mattiello, 2020). <span data-t="datasetUse">Dipakai di sini untuk tujuan nonkomersial.</span></p>
+  </section>
+</main>
+
+<footer><span class="wordmark" data-h="wordmark">ngeong</span><p data-t="by">Dibuat oleh Alvin Ahmad</p></footer>
+<noscript>Demo ini membutuhkan JavaScript. / This demo needs JavaScript.</noscript>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>

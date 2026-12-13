@@ -1,14 +1,19 @@
-import numpy as np
-from data_processing import extract_features
+"""Predict the context of one recording: python predict.py path/to/meow.wav"""
+import json
+import sys
 
-def predict_cat_mood(audio_path, model, scaler, label_encoder):
-    features = extract_features(audio_path)
-    features = scaler.transform(features.reshape(1, -1))
-    features = features.reshape(1, features.shape[1], 1)
-    
-    prediction = model.predict(features)
-    predicted_class = np.argmax(prediction, axis=1)[0]
-    predicted_label = label_encoder.inverse_transform([predicted_class])[0]
-    confidence = prediction[0][predicted_class] * 100
-    
-    return predicted_label, confidence
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    from predict_service import CatMoodPredictor
+
+    try:
+        result = CatMoodPredictor().predict(sys.argv[1])
+    except Exception as error:
+        sys.exit(f"Could not read {sys.argv[1]}: {error}")
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

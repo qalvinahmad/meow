@@ -1,0 +1,17 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+reports/
+node_modules/
+dist/
+.vercel/
+*.otf
+# Sound effects saved from video sites: not ours to redistribute
+ML/
+Suarakucing.mp3
+tndjaind_B.wav
+# Superseded weights, kept locally only
+archive/models/
