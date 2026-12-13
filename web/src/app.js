@@ -9,10 +9,11 @@ import { headingMarkup } from "./heading.js";
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const MAX_SECONDS = 6;
+const BREEDS = { MC: "Maine Coon", EU: "European Shorthair" };
 const CLIP_SECONDS = 2; // typical clip length in the dataset
 
-const original = new Map(); // Indonesian text as written in index.html
-const state = { lang: "id", tone: "sweet", result: null, clip: null, model: null, metrics: null, run: 0, status: "privacy", examples: [] };
+const original = new Map(); // English text as written in index.html
+const state = { lang: "en", tone: "sweet", result: null, clip: null, model: null, metrics: null, run: 0, status: "privacy", examples: [] };
 const t = () => copy[state.lang];
 
 // ---------- audio ----------
@@ -303,7 +304,7 @@ function renderClips() {
     button.className = "clip";
     button.setAttribute("aria-pressed", String(clip === state.clip));
     name.textContent = t().contexts[clip.label];
-    about.textContent = `${t().breeds[clip.breed]} ${t().sexes[clip.sex[0]]}, ${t().seconds(clip.samples.length / SAMPLE_RATE)}`;
+    about.textContent = `${BREEDS[clip.breed]}, ${t().seconds(clip.samples.length / SAMPLE_RATE)}`;
     button.append(thumb, name, about);
     button.addEventListener("click", () => {
       if (recording) return;
@@ -381,7 +382,7 @@ addEventListener("resize", () => {
 async function start() {
   let saved = null;
   try { saved = localStorage.getItem("lang"); } catch { /* private mode */ }
-  setLanguage(saved === "en" ? "en" : "id");
+  setLanguage(saved === "id" ? "id" : "en");
   rest();
   const get = async (path) => {
     const response = await fetch(`${import.meta.env.BASE_URL}${path}`);

@@ -4,8 +4,8 @@
 
 # Ngeong
 
-**Voice dictation, but for cats.**<br>
-Your cat meows. You read the message.
+**Voice dictation for cats.**<br>
+Record a meow. Read a best guess as a message.
 
 [![Live demo](https://img.shields.io/badge/Live_demo-ngeong.vercel.app-1e1a45?logo=vercel&logoColor=white)](https://ngeong.vercel.app)
 [![React](https://img.shields.io/badge/React-19-1e1a45?logo=react)](web/package.json)
@@ -16,13 +16,13 @@ Your cat meows. You read the message.
 
 [Live demo](https://ngeong.vercel.app) | [Watch with sound](docs/media/demo.mp4) | [The finding](#the-finding-97-accuracy-was-wrong) | [Run it](#run-it-locally) | [Contribute](#contribute)
 
-<a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" width="800" alt="Demo: a meow plays, the stripes on an orange cat follow the sound, and the message 'My bowl is empty. Could I have some food?' appears"></a>
+<a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" width="800" alt="Demo: a meow plays, the stripes on an orange cat follow the sound, and the message 'My bowl is empty. Food, please?' appears"></a>
 
-<sub>The video has sound. Click it to hear the cats.</sub>
+<sub>Click for the version with sound.</sub>
 
 </div>
 
-Ngeong ("meow" in Indonesian) listens to a meow, guesses which of three situations it came from, and writes it up as a chat message. Everything runs in the browser, so the sound never leaves the device.
+Ngeong ("meow" in Indonesian) sorts a meow into one of three situations and answers with a chat message. It runs entirely in the browser, so the audio never leaves the device.
 
 ## In one minute
 
@@ -35,9 +35,9 @@ Ngeong ("meow" in Indonesian) listens to a meow, guesses which of three situatio
 
 **What this project shows**
 
-- **Machine learning:** audio features, cross-validation by group, calibration, and finding a data leak
-- **Front end:** Web Audio, Canvas, SVG text on a path, two languages, keyboard and reduced-motion support
-- **Engineering:** one model in two languages with a test that keeps them equal, plus an HTTP API
+- **Machine learning:** audio features, grouped cross-validation, calibration, and catching a data leak
+- **Front end:** Web Audio, Canvas, SVG text on a path, English and Indonesian, keyboard and reduced-motion support
+- **Engineering:** one model in Python and JavaScript, a test that keeps them equal, and an HTTP API
 
 ## Features
 
@@ -46,24 +46,24 @@ Ngeong ("meow" in Indonesian) listens to a meow, guesses which of three situatio
 <td width="50%" valign="top">
 <img src="docs/media/hero.png" alt="Landing page. Raw meows loop in from the left, pass through the cat, and leave as clean sentences on a dark ribbon to the right"><br>
 <b>Meows in, sentences out</b><br>
-Rough meows flow in from the left and leave as clean text on the right. The cat's stripes are the waveform.
+Meows flow in on the left and leave as text on the right. The cat's stripes are the waveform.
 </td>
 <td width="50%" valign="top">
 <img src="docs/media/feature-demo.png" alt="Six example recordings beside a chat window that reads 'Food. Now.'"><br>
 <b>Record, upload or play an example</b><br>
-Pick a sweet or a bossy tone. The page tells you when the guess is wrong.
+Choose a sweet or bossy tone. Wrong guesses are marked as wrong.
 </td>
 </tr>
 <tr>
 <td valign="top">
 <img src="docs/media/feature-pipeline.png" alt="A spectrogram, a chart of 80 features and three score bars for the last meow"><br>
 <b>See what the model saw</b><br>
-The spectrogram, the 80 features and the three scores for the last meow.
+The spectrogram, 80 features and three scores behind the last guess.
 </td>
 <td valign="top">
 <img src="docs/media/feature-accuracy.png" alt="Three long cats as bars: 97.6%, 72.0% and 44.5% accuracy"><br>
 <b>Honest accuracy</b><br>
-The old score, the real score, and the score for cats it has never heard.
+The old score, the real one, and the one for cats it has never heard.
 </td>
 </tr>
 </table>
@@ -71,14 +71,14 @@ The old score, the real score, and the score for cats it has never heard.
 <details>
 <summary>On a phone</summary>
 <br>
-<img src="docs/media/feature-mobile.png" width="300" alt="The landing page on a phone, in Indonesian">
+<img src="docs/media/feature-mobile.png" width="300" alt="The landing page on a phone">
 </details>
 
 ## The finding: 97% accuracy was wrong
 
-The first version of this project reported 97.6% accuracy. It made 16 versions of every recording (pitch, speed, noise) and only then split the data into training and test sets. Copies of the same meow landed on both sides, so the score measured memory.
+Version one reported 97.6%. It made 16 variants of every recording, then split the data, so copies of the same meow landed in both training and test sets. The score measured memory.
 
-I split the data first and measured again:
+I split first and measured again:
 
 | Model | Tested on | Accuracy | Balanced accuracy |
 | --- | --- | --- | --- |
@@ -89,11 +89,11 @@ I split the data first and measured again:
 | Browser SVM | Cats it has never heard | 44.5% | 44.0% |
 | Always answer "alone" | All clips | 50.2% | 33.3% |
 
-- **The browser model learns something real.** On new cats its balanced accuracy is 44%, where guessing gives 33%.
-- **It does not generalise yet.** On plain accuracy for new cats, always answering "alone" does better.
-- **More cats would help more than a bigger model.** The dataset has 21 cats, and the models mostly learn how those cats sound.
+- **It learns something real.** Balanced accuracy on new cats is 44%. Guessing gives 33%.
+- **It does not generalise yet.** On plain accuracy for new cats, always answering "alone" still wins.
+- **It needs more cats, not a bigger model.** With only 21 cats, the models mostly learn how those cats sound.
 
-Run `python leakage_check.py` to reproduce the CNN rows. The browser rows are averages over five runs of 5-fold cross-validation, saved in [metrics.json](web/public/model/metrics.json).
+Run `python leakage_check.py` to reproduce the CNN rows. The browser rows average five runs of 5-fold cross-validation, saved in [metrics.json](web/public/model/metrics.json).
 
 ## How it works
 
@@ -110,9 +110,9 @@ flowchart LR
 1. The browser converts the recording to 8 kHz, the dataset's own sample rate.
 2. [`features.js`](web/src/features.js) turns it into 80 numbers: MFCC statistics, spectral centroid, bandwidth, dominant pitch, flatness and duration.
 3. [`classifier.js`](web/src/classifier.js) runs a support vector machine and turns its output into three scores.
-4. The page shows a sentence for the winning situation. We wrote the sentences. The model only picks the situation.
+4. The page shows a hand-written sentence for the winning situation.
 
-Training uses the same features in Python ([`features.py`](browser_model/features.py)), and a test checks that both versions agree.
+Training uses the same features in Python ([`features.py`](browser_model/features.py)). A test checks that both versions agree.
 
 ## Run it locally
 
@@ -151,7 +151,7 @@ curl -F "audio=@web/public/samples/I_NUL01_MC_MI_SIM01_304.wav" http://localhost
 ```json
 {
   "mood": "I",
-  "description": "Isolation: suara kucing saat sendirian di tempat asing",
+  "description": "Left alone",
   "confidence": 99.93,
   "scores": { "B": 0.0006, "F": 0.0001, "I": 0.9993 }
 }
@@ -159,7 +159,7 @@ curl -F "audio=@web/public/samples/I_NUL01_MC_MI_SIM01_304.wav" http://localhost
 
 Files over 10 MB return 413. Silent or unreadable audio returns 422. Interactive docs are at `/docs`. After `npm run build`, the API also serves the landing page at `/`.
 
-The API uses the saved CNN from the original, leaked training run. Do not trust its confidence: it has already heard versions of nearly every clip in the dataset.
+The API still serves the CNN from the leaked training run. Do not trust its confidence on dataset clips: it has heard versions of nearly all of them.
 
 ### Deploy
 
@@ -202,7 +202,7 @@ Issues and pull requests are welcome. Good places to start:
 - **Recordings from more cats.** This would improve the model most.
 - **Detect sounds that are not a cat.** Right now every sound is forced into one of three answers.
 - **Adapt to one cat** from a few labelled recordings.
-- **More languages.** All text lives in [`copy.js`](web/src/copy.js) and [`index.html`](web/index.html).
+- **More languages.** English is the default and lives in [`index.html`](web/index.html). Translations go in [`copy.js`](web/src/copy.js).
 
 Before you open a pull request:
 
@@ -239,7 +239,7 @@ Before you open a pull request:
 
 ## Limits
 
-Ngeong knows three situations and forces every sound into one of them, human voices included. Its scores are too confident for cats it has not heard. It is not a health tool. If your cat seems ill, call a vet.
+Ngeong knows three situations and forces every sound into one, human voices included. Its scores are too confident for cats it has not heard. It cannot judge health: if your cat seems ill, call a vet.
 
 ## Credits and licences
 

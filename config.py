@@ -19,7 +19,7 @@ LEARNING_RATE = 0.0003
 SEED = 42
 
 MOODS = {
-    "B": "Brushing: suara kucing saat disisir atau dirawat",
-    "F": "Waiting for food: suara kucing saat menunggu makanan",
-    "I": "Isolation: suara kucing saat sendirian di tempat asing",
+    "B": "Being brushed",
+    "F": "Waiting for food",
+    "I": "Left alone",
 }

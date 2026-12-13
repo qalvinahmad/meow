@@ -6,10 +6,10 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      // Put the Indonesian headings into the HTML so they show before any script runs.
+      // Put the English headings into the HTML so they show before any script runs.
       name: "headings",
       transformIndexHtml: (html) =>
-        html.replace(/(<[^>]*data-h="(\w+)"[^>]*>)[^<]*/g, (_, tag, key) => tag + headingMarkup(key, "id")),
+        html.replace(/(<[^>]*data-h="(\w+)"[^>]*>)[^<]*/g, (_, tag, key) => tag + headingMarkup(key, "en")),
     },
   ],
   resolve: { alias: { "@": new URL("./src", import.meta.url).pathname } },

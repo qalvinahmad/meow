@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ngeong: dikte suara untuk kucing</title>
-<meta name="description" content="Kucing mengeong, Anda membaca pesannya. Demo klasifikasi suara kucing yang berjalan sepenuhnya di browser.">
-<meta property="og:title" content="Ngeong: dikte suara untuk kucing">
-<meta property="og:description" content="Kucing mengeong, Anda membaca pesannya. Model berjalan sepenuhnya di browser.">
+<title data-t="docTitle">Ngeong: voice dictation for cats</title>
+<meta name="description" content="Record a meow and read a best guess as a message. A cat sound classifier that runs entirely in your browser.">
+<meta property="og:title" content="Ngeong: voice dictation for cats">
+<meta property="og:description" content="Record a meow. Read our best guess as a message. Runs entirely in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ngeong.vercel.app/">
 <meta property="og:image" content="https://ngeong.vercel.app/og.png">
@@ -19,28 +19,28 @@
 <link rel="preload" href="/fonts/Involve-VF.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-<a class="skip" href="#demo" data-t="skip">Langsung ke demo</a>
+<a class="skip" href="#demo" data-t="skip">Skip to the demo</a>
 
 <header class="top">
   <a class="wordmark" href="#top" data-h="wordmark">ngeong</a>
   <nav aria-label="Menu">
-    <a href="#cara" data-t="navHow">Cara kerja</a>
-    <a href="#akurasi" data-t="navAccuracy">Akurasi</a>
+    <a href="#how" data-t="navHow">How it works</a>
+    <a href="#accuracy" data-t="navAccuracy">Accuracy</a>
     <a href="https://github.com/qalvinahmad/meow">GitHub</a>
-    <button type="button" id="lang" lang="en" aria-label="Switch to English">English</button>
+    <button type="button" id="lang" lang="id" aria-label="Ganti ke Bahasa Indonesia">Indonesia</button>
   </nav>
 </header>
 
 <main id="top">
-  <section class="hero" id="demo" aria-labelledby="judul">
+  <section class="hero" id="demo" aria-labelledby="title">
     <div class="pitch">
-      <h1 id="judul" data-h="title">Dikte suara, tapi untuk kucing</h1>
-      <p class="lead" data-t="lead">Dekatkan ponsel ke kucing Anda. Ngeongnya dibaca sebagai salah satu dari tiga situasi, lalu ditulis jadi pesan yang bisa Anda balas.</p>
+      <h1 id="title" data-h="title">Voice dictation for cats</h1>
+      <p class="lead" data-t="lead">Record a meow. Read our best guess as a message.</p>
       <div class="actions">
-        <button type="button" class="hold" id="hold"><span data-t="hold">Tahan untuk merekam</span></button>
-        <label class="upload"><input type="file" id="file" accept="audio/*"><span data-t="upload">Pilih file audio</span></label>
+        <button type="button" class="hold" id="hold"><span data-t="hold">Hold to record</span></button>
+        <label class="upload"><input type="file" id="file" accept="audio/*"><span data-t="upload">Upload audio</span></label>
       </div>
-      <p class="note" id="status" role="status" data-t="privacy">Suara diproses di browser ini dan tidak dikirim ke mana pun.</p>
+      <p class="note" id="status" role="status" data-t="privacy">Audio stays in your browser.</p>
     </div>
     <div id="flow"></div>
     <p class="word" id="word" aria-hidden="true"></p>
@@ -62,18 +62,18 @@
     </div>
   </section>
 
-  <section class="clips" aria-labelledby="klip">
+  <section class="clips" aria-labelledby="clips-title">
     <div class="pick">
-      <h2 id="klip" data-h="clipsTitle">Tidak ada kucing di dekat Anda? Putar salah satu.</h2>
+      <h2 id="clips-title" data-h="clipsTitle">No cat? Play one.</h2>
       <div class="clip-list" id="clips"></div>
-      <p class="small" data-t="clipsNote">Enam rekaman asli yang diambil acak dan tidak pernah dipakai melatih model. Tebakannya kadang meleset, dan itu tetap ditampilkan.</p>
+      <p class="small" data-t="clipsNote">Six random recordings the model never trained on. It gets some wrong.</p>
     </div>
     <div class="chat">
       <div class="chat-head">
-        <strong data-t="chatName">Kucing Anda</strong>
-        <div class="tone" role="group" aria-label="Nada pesan" data-t-label="tone">
-          <button type="button" data-tone="sweet" aria-pressed="true" data-t="toneSweet">Manis</button>
-          <button type="button" data-tone="boss" aria-pressed="false" data-t="toneBoss">Juragan</button>
+        <strong data-t="chatName">Your cat</strong>
+        <div class="tone" role="group" aria-label="Message tone" data-t-label="tone">
+          <button type="button" data-tone="sweet" aria-pressed="true" data-t="toneSweet">Sweet</button>
+          <button type="button" data-tone="boss" aria-pressed="false" data-t="toneBoss">Boss</button>
         </div>
       </div>
       <div class="thread" aria-live="polite">
@@ -84,40 +84,40 @@
     </div>
   </section>
 
-  <section class="how" id="cara" aria-labelledby="cara-judul">
-    <h2 id="cara-judul" data-h="howTitle">Yang terjadi pada ngeong barusan</h2>
+  <section class="how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title" data-h="howTitle">Inside that meow</h2>
     <ol>
       <li>
-        <div class="explain"><h3 data-t="s1">Suara jadi gambar</h3><p data-t="s1p">Rekaman diubah ke 8 kHz lalu dipotong tiap 16 milidetik. Makin ke atas, makin tinggi nadanya. Bagian yang sunyi diabaikan.</p></div>
-        <canvas id="spectrogram" role="img" aria-label="Spektrogram rekaman terakhir" data-t-label="spectrogramLabel"></canvas>
+        <div class="explain"><h3 data-h="s1">Sound to picture</h3><p data-t="s1p">The recording, sliced every 16&nbsp;ms. Higher up means higher pitch.</p></div>
+        <canvas id="spectrogram" role="img" aria-label="Spectrogram of the last recording" data-t-label="spectrogramLabel"></canvas>
       </li>
       <li>
-        <div class="explain"><h3 data-t="s2">Gambar jadi 80 angka</h3><p data-t="s2p">Warna suara, kecerahan, nada dominan, dan durasi. Batang ke atas berarti lebih tinggi dari rata-rata kucing di dataset, ke bawah berarti lebih rendah.</p></div>
-        <canvas id="features" role="img" aria-label="Delapan puluh fitur suara rekaman terakhir" data-t-label="featuresLabel"></canvas>
+        <div class="explain"><h3 data-h="s2">Picture to numbers</h3><p data-t="s2p">Tone, pitch and length as 80 numbers. Bars above the line are above average.</p></div>
+        <canvas id="features" role="img" aria-label="Eighty sound features of the last recording" data-t-label="featuresLabel"></canvas>
       </li>
       <li>
-        <div class="explain"><h3 data-t="s3">Angka jadi tebakan</h3><p data-t="s3p">Model SVM membandingkannya dengan ratusan ngeong lain. Model hanya memilih situasinya. Kalimat di chat adalah tulisan kami.</p></div>
+        <div class="explain"><h3 data-h="s3">Numbers to guess</h3><p data-t="s3p">The model picks one of three situations. We wrote the messages.</p></div>
         <div class="scores" id="scores"></div>
       </li>
     </ol>
   </section>
 
-  <section class="accuracy" id="akurasi" aria-labelledby="akurasi-judul">
-    <h2 id="akurasi-judul" data-h="accTitle">Akurasi 97% itu ternyata keliru</h2>
-    <p class="lead" data-t="accLead">Versi pertama proyek ini melaporkan 97,6%. Tiap rekaman digandakan 16 kali dulu, baru dibagi ke data latih dan uji, jadi model diuji dengan salinan suara yang sudah dihafalnya. Demo ini memakai model baru yang lebih kecil dan diuji dengan pembagian yang benar. Hasilnya begini.</p>
+  <section class="accuracy" id="accuracy" aria-labelledby="accuracy-title">
+    <h2 id="accuracy-title" data-h="accTitle">Too good to be true</h2>
+    <p class="lead" data-t="accLead">Version one scored 97.6% because it was tested on copies of its own training clips. This is a new model, tested properly.</p>
     <div class="race" id="race"></div>
-    <p data-t="accNote">Garis putus-putus adalah skor kalau kita selalu menjawab "sendirian", yaitu 50%. Untuk kucing yang benar-benar baru, model ini belum mengalahkan garis itu. Dengan 21 kucing di dataset, model lebih pandai mengenali suara kucing tertentu daripada maksudnya.</p>
+    <p data-t="accNote">The dashed line is 50%, the score for always answering “alone”. With cats it has never heard, the model still falls below it. The dataset has only 21 cats.</p>
   </section>
 
-  <section class="about" aria-labelledby="tentang">
-    <h2 id="tentang" data-h="aboutTitle">Jangan pakai ini untuk menilai kesehatan kucing</h2>
-    <p data-t="aboutP">Model hanya mengenal tiga situasi: disisir, menunggu makan, dan sendirian di tempat asing. Suara lain, termasuk suara Anda, tetap dipaksa masuk ke salah satunya. Kalau kucing Anda tampak sakit, hubungi dokter hewan.</p>
-    <p><span data-t="dataset">Rekaman berasal dari dataset</span> <a href="https://doi.org/10.5281/zenodo.4007940">CatMeows</a> (Ludovico, Ntalampiras, Presti, Cannas, Battini, Mattiello, 2020). <span data-t="datasetUse">Dipakai di sini untuk tujuan nonkomersial.</span></p>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title" data-h="aboutTitle">Not a vet</h2>
+    <p data-t="aboutP">The model knows three situations and forces every sound into one, even your voice. If your cat seems ill, call a vet.</p>
+    <p><span data-t="dataset">Recordings:</span> <a href="https://doi.org/10.5281/zenodo.4007940">CatMeows</a> (Ludovico et al., 2020). <span data-t="datasetUse">Noncommercial use.</span></p>
   </section>
 </main>
 
-<footer><span class="wordmark" data-h="wordmark">ngeong</span><p data-t="by">Dibuat oleh Alvin Ahmad</p></footer>
-<noscript>Demo ini membutuhkan JavaScript. / This demo needs JavaScript.</noscript>
+<footer><span class="wordmark" data-h="wordmark">ngeong</span><p data-t="by">Made by Alvin Ahmad</p></footer>
+<noscript>This demo needs JavaScript.</noscript>
 <script type="module" src="/src/app.js"></script>
 </body>
 </html>
