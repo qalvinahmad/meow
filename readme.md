@@ -7,13 +7,14 @@
 **Voice dictation, but for cats.**<br>
 Your cat meows. You read the message.
 
+[![Live demo](https://img.shields.io/badge/Live_demo-ngeong.vercel.app-1e1a45?logo=vercel&logoColor=white)](https://ngeong.vercel.app)
 [![React](https://img.shields.io/badge/React-19-1e1a45?logo=react)](web/package.json)
 [![Vite](https://img.shields.io/badge/Vite-8-1e1a45?logo=vite)](web/vite.config.ts)
 [![Python](https://img.shields.io/badge/Python-3.11-1e1a45?logo=python&logoColor=white)](requirements.txt)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.18-1e1a45?logo=tensorflow)](requirements.txt)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6-1e1a45?logo=scikitlearn)](browser_model/train.py)
 
-[Watch with sound](docs/media/demo.mp4) | [The finding](#the-finding-97-accuracy-was-wrong) | [Run it](#run-it-locally) | [Contribute](#contribute)
+[Live demo](https://ngeong.vercel.app) | [Watch with sound](docs/media/demo.mp4) | [The finding](#the-finding-97-accuracy-was-wrong) | [Run it](#run-it-locally) | [Contribute](#contribute)
 
 <a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" width="800" alt="Demo: a meow plays, the stripes on an orange cat follow the sound, and the message 'My bowl is empty. Could I have some food?' appears"></a>
 
@@ -27,7 +28,7 @@ Ngeong ("meow" in Indonesian) listens to a meow, guesses which of three situatio
 
 | If you are | Look at |
 | --- | --- |
-| Hiring | [How I found that my 97% accuracy was wrong](#the-finding-97-accuracy-was-wrong) |
+| Hiring | [The live demo](https://ngeong.vercel.app), then [how I found that my 97% accuracy was wrong](#the-finding-97-accuracy-was-wrong) |
 | An ML engineer | [`browser_model/`](browser_model) and [`leakage_check.py`](leakage_check.py) |
 | A front-end engineer | [`web/src/`](web/src): signal processing, an SVM and the animation, with React as the only runtime package |
 | A contributor | [Contribute](#contribute) |
@@ -162,7 +163,7 @@ The API uses the saved CNN from the original, leaked training run. Do not trust 
 
 ### Deploy
 
-Vercel builds the `web/` folder with the Vite preset and deploys every push to `main`. To host your own copy, import the repository in Vercel and set the root directory to `web`. The microphone needs HTTPS or `localhost`.
+The site is live at **https://ngeong.vercel.app**. Vercel builds the `web/` folder with the Vite preset and deploys every push to `main`. To host your own copy, import the repository in Vercel and set the root directory to `web`. The microphone needs HTTPS or `localhost`.
 
 ## Packages
 
