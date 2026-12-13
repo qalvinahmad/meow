@@ -243,10 +243,12 @@ Ngeong knows three situations and forces every sound into one of them, human voi
 
 ## Credits and licences
 
-- **Recordings:** the CatMeows paper gives the licence as CC BY 4.0, while its Zenodo page limits use to research and non-commercial purposes. Check with the authors before any commercial use.
+The code is under the [MIT License](LICENSE). That does not cover the third-party material below, which keeps its own terms:
+
+- **Recordings:** the CatMeows paper gives the licence as CC BY 4.0, while its Zenodo page limits use to research and non-commercial purposes. Check with the authors before any commercial use, including of the models trained on them.
 - **Headings:** Coolvetica by [Typodermic Fonts](https://typodermicfonts.com), used as fixed artwork. The font is not in this repository.
 - **Text:** Involve, under the [SIL Open Font License](web/public/fonts/Involve-OFL.txt).
+- **Flowing text:** adapted from a component by [Aceternity UI](https://ui.aceternity.com).
 - **Inspiration:** the layout nods to [Wispr Flow](https://wisprflow.ai). This project is not affiliated with it.
-- **Code:** no licence has been chosen yet. Ask before you reuse it.
 
 Made by [Alvin Ahmad](https://github.com/qalvinahmad).

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Voice dictation for cats. A meow classifier that runs entirely in the browser.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
