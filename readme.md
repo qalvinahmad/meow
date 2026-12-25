@@ -124,7 +124,7 @@ npm install
 npm run dev
 ```
 
-**The Python side** needs Python 3.11:
+**The Python side** needs Python 3.11 or 3.12:
 
 ```bash
 python3.11 -m venv .venv
