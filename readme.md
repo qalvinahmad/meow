@@ -241,6 +241,11 @@ Before you open a pull request:
 
 Ngeong knows three situations and forces every sound into one, human voices included. Its scores are too confident for cats it has not heard. It cannot judge health: if your cat seems ill, call a vet.
 
+## Documentation
+
+- [Documentation](docs/README.md): features, platforms and how to try it
+- [Changelog](CHANGELOG.md): what changed and when
+
 ## Credits and licences
 
 The code is under the [MIT License](LICENSE). That does not cover the third-party material below, which keeps its own terms:
