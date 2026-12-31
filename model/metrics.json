@@ -1,0 +1,95 @@
+{
+  "clips": 440,
+  "cats": 21,
+  "majority_class_accuracy": 0.502,
+  "known_cats_new_clips": {
+    "accuracy": 0.72,
+    "accuracy_std": 0.015,
+    "balanced_accuracy": 0.682,
+    "balanced_accuracy_std": 0.019,
+    "confusion_mean": [
+      [
+        80.0,
+        30.6,
+        16.4
+      ],
+      [
+        23.6,
+        54.2,
+        14.2
+      ],
+      [
+        20.8,
+        17.6,
+        182.6
+      ]
+    ]
+  },
+  "unseen_cats": {
+    "accuracy": 0.445,
+    "accuracy_std": 0.022,
+    "balanced_accuracy": 0.44,
+    "balanced_accuracy_std": 0.016,
+    "confusion_mean": [
+      [
+        65.2,
+        44.4,
+        17.4
+      ],
+      [
+        41.4,
+        34.0,
+        16.6
+      ],
+      [
+        46.2,
+        78.2,
+        96.6
+      ]
+    ]
+  },
+  "samples": [
+    {
+      "file": "B_WHO01_MC_FI_SIM01_201.wav",
+      "label": "B",
+      "cat": "WHO",
+      "breed": "MC",
+      "sex": "FI"
+    },
+    {
+      "file": "B_MAG01_EU_FN_FED01_203.wav",
+      "label": "B",
+      "cat": "MAG",
+      "breed": "EU",
+      "sex": "FN"
+    },
+    {
+      "file": "F_SPI01_EU_MN_NAI01_203.wav",
+      "label": "F",
+      "cat": "SPI",
+      "breed": "EU",
+      "sex": "MN"
+    },
+    {
+      "file": "F_MAG01_EU_FN_FED01_202.wav",
+      "label": "F",
+      "cat": "MAG",
+      "breed": "EU",
+      "sex": "FN"
+    },
+    {
+      "file": "I_BLE01_EU_FN_DEL01_310.wav",
+      "label": "I",
+      "cat": "BLE",
+      "breed": "EU",
+      "sex": "FN"
+    },
+    {
+      "file": "I_NUL01_MC_MI_SIM01_304.wav",
+      "label": "I",
+      "cat": "NUL",
+      "breed": "MC",
+      "sex": "MI"
+    }
+  ]
+}
