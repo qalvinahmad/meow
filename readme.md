@@ -163,7 +163,7 @@ The API still serves the CNN from the leaked training run. Do not trust its conf
 
 ### Deploy
 
-The site is live at **https://qalvinahmad.github.io/meow/**, served by GitHub Pages from the `gh-pages` branch. To update it, run `npx vite build --base=/meow/` in `web/` and publish `web/dist` to that branch. To host your own copy at a domain root, use `npm run build`. The microphone needs HTTPS or `localhost`.
+The site is live at **https://qalvinahmad.github.io/meow/**, served by GitHub Pages from the `gh-pages` branch. `.github/workflows/pages.yml` builds the `web/` folder and updates that branch on every push to `main`. To host your own copy at a domain root, use `npm run build`. The microphone needs HTTPS or `localhost`.
 
 ## Packages
 
